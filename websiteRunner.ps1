@@ -21,5 +21,12 @@ $process = Start-Process -FilePath $PythonLocation -ArgumentList $PythonArgs -Pa
 
 Start-Process -FilePath $FirefoxPath -ArgumentList $FirefoxStartArgs
 
-Read-Host -Prompt "Press Enter to exit the process and shut down the server..."
+$wshell = New-Object -ComObject Wscript.Shell
+$wshell.Popup(
+    "Server is running on port $ServerPort!`r`nPress OK to exit the process and shut down the server...",
+    0,
+    "Server Status",
+    4096
+)
+
 Stop-Process -InputObject $process
